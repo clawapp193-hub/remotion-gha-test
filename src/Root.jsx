@@ -3,6 +3,7 @@ import { TestComposition } from "./Composition.jsx";
 import { CarouselVideo, TOTAL_FRAMES } from "./CarouselVideo.jsx";
 import { ReproVideo } from "./ReproVideo.jsx";
 import { ExplainerVideo } from "./explainer/ExplainerVideo.jsx";
+import { Outro, TOTAL_FRAMES as OUTRO_FRAMES } from "./outro/Outro.jsx";
 
 // Fixture kecil cuma supaya Studio preview "ReproFromIR" bisa dibuka tanpa file
 // eksternal -- render NYATA selalu pakai inputProps dari ir_to_remotion.py
@@ -88,6 +89,22 @@ export const RemotionRoot = () => {
           width: props.width,
           height: props.height,
         })}
+      />
+      <Composition
+        id="OutroPortrait"
+        component={Outro}
+        durationInFrames={OUTRO_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="OutroLandscape"
+        component={Outro}
+        durationInFrames={OUTRO_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
       />
     </>
   );
