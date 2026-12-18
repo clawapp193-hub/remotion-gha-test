@@ -46,7 +46,9 @@ export const CounterReveal = ({ durationInFrames, width, height, params = {}, pa
     extrapolateRight: "clamp",
   });
 
-  const fontSize = height * 0.14;
+  // Muat di lebar kanvas (portrait): perkiraan lebar angka+prefix+suffix, huruf ~0,62 em.
+  const shown = `${prefix}${decimals > 0 ? target.toFixed(decimals) : Math.round(target).toLocaleString("id-ID")}${suffix}`;
+  const fontSize = Math.min(height * 0.14, (width * 0.8) / (Math.max(1, shown.length) * 0.62));
   const landed = frame - countFrames; // >0 setelah angka mendarat
 
   return (

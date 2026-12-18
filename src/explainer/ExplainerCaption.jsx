@@ -11,7 +11,7 @@ const LINE_FILL = 0.86; // cadangan karena pemenggalan per kata
 export const fitCaptionSize = (text, width, height) => {
   const base = Math.round(height * 0.055);
   const min = Math.ceil(height * 0.04);
-  const fit = Math.floor((width * 0.82 * 2 * LINE_FILL) / (Math.max(1, text.length) * AVG_CHAR_EM));
+  const fit = Math.floor((width * 0.88 * 2 * LINE_FILL) / (Math.max(1, text.length) * AVG_CHAR_EM));
   return Math.max(min, Math.min(base, fit));
 };
 
@@ -34,7 +34,7 @@ export const ExplainerCaption = ({ text, durationInFrames, width, height, color 
             color: color || "#FFFFFF",
             WebkitTextStroke: `${Math.max(2, Math.round(fontSize * 0.06))}px #000000`,
             paintOrder: "stroke fill",
-            width: width * 0.82,
+            width: width * 0.88,
           }}
         >
           {text}

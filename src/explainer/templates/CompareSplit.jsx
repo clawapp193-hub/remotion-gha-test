@@ -13,7 +13,7 @@
 // Garis pembatas tengah juga dialiri cahaya yang bergerak terus. Dua-duanya
 // deterministik dari frame; tanpa `focus` & tanpa bullet, tampilan = perilaku lama.
 //
-// params: { left: {characterId?, title, bullets:[], at?:[]}, right: {...},
+// params: { left: {characterId?, color?, title, bullets:[], at?:[]}, right: {...},   (color? = override warna aksen/lingkaran)
 //           focus?: [{at, side:"left"|"right"}] }   (at = frame lokal)
 import { interpolate, useCurrentFrame } from "remotion";
 import { sansFont } from "../../ReproVideo.jsx";
@@ -26,6 +26,8 @@ const GLOW_PERIOD = 120; // frame, ~4 dtk per lintasan cahaya di garis tengah
 
 const Column = ({ side, frame, width, height, text, divider, dim, focusT }) => {
   const { title, bullets = [], color, accessory, hasCharacter } = side;
+  // Portrait (mis. 720x1280): tiap kolom hanya ~50% lebar -> font, bulatan, dan padding dikecilkan.
+  const portrait = width < height;
   return (
     <div
       style={{
@@ -48,8 +50,8 @@ const Column = ({ side, frame, width, height, text, divider, dim, focusT }) => {
       ) : (
         <div
           style={{
-            width: height * 0.09,
-            height: height * 0.09,
+            width: height * (portrait ? 0.065 : 0.09),
+            height: height * (portrait ? 0.065 : 0.09),
             borderRadius: "50%",
             background: color,
             transform: `translateY(${idleY(frame, height, divider === "left" ? 0 : 1, 0.008)}px)`,
@@ -57,10 +59,10 @@ const Column = ({ side, frame, width, height, text, divider, dim, focusT }) => {
         />
       )}
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: height * 0.008 }}>
-        <div style={{ color: text, fontFamily: sansFont, fontWeight: 800, fontSize: height * 0.045 }}>{title}</div>
+        <div style={{ color: text, fontFamily: sansFont, fontWeight: 800, fontSize: height * (portrait ? 0.034 : 0.045), textAlign: "center", lineHeight: 1.12, maxWidth: width * 0.46 }}>{title}</div>
         <div style={{ height: height * 0.006, width: "100%", background: color, transform: `scaleX(${focusT})`, transformOrigin: "center" }} />
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: height * 0.015, paddingLeft: width * 0.06, paddingRight: width * 0.06 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: height * 0.015, paddingLeft: width * (portrait ? 0.025 : 0.06), paddingRight: width * (portrait ? 0.025 : 0.06) }}>
         {bullets.map((b, i) => {
           const start = side.at?.[i] ?? 10 + i * 8;
           const op = interpolate(frame, [start, start + 10], [0, 1], CLAMP);
@@ -73,8 +75,9 @@ const Column = ({ side, frame, width, height, text, divider, dim, focusT }) => {
                 transform: `translate(${dx}px, ${idleY(frame, height, i + 2, 0.003)}px)`,
                 color: text,
                 fontFamily: sansFont,
-                fontSize: height * 0.034,
+                fontSize: height * (portrait ? 0.028 : 0.034),
                 fontWeight: 600,
+                lineHeight: 1.18,
                 textAlign: "center",
               }}
             >
@@ -117,13 +120,13 @@ export const CompareSplit = ({ width, height, params = {}, palette = {}, charact
   const rightChar = findCharacter(characters, right.characterId);
   const leftSide = {
     ...left,
-    color: leftChar?.color || "#F97316",
+    color: left.color || leftChar?.color || "#F97316",
     accessory: leftChar?.accessory,
     hasCharacter: !!left.characterId,
   };
   const rightSide = {
     ...right,
-    color: rightChar?.color || "#22C55E",
+    color: right.color || rightChar?.color || "#22C55E",
     accessory: rightChar?.accessory,
     hasCharacter: !!right.characterId,
   };

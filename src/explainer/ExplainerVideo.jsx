@@ -35,6 +35,11 @@ import { SegmentBar } from "./templates/SegmentBar.jsx";
 import { DataTable } from "./templates/DataTable.jsx";
 import { FunnelDrop } from "./templates/FunnelDrop.jsx";
 import { PhaseRoadmap } from "./templates/PhaseRoadmap.jsx";
+import { BigStatement } from "./templates/BigStatement.jsx";
+import { FlowNodes } from "./templates/FlowNodes.jsx";
+import { EventTimeline } from "./templates/EventTimeline.jsx";
+import { BarShift } from "./templates/BarShift.jsx";
+import { FactStack } from "./templates/FactStack.jsx";
 import { SceneShell } from "./SceneShell.jsx";
 import { ExplainerCaption } from "./ExplainerCaption.jsx";
 import { ChapterBar } from "./ChapterBar.jsx";
@@ -66,6 +71,11 @@ export const TEMPLATES = {
   "data-table": DataTable,
   "funnel-drop": FunnelDrop,
   "phase-roadmap": PhaseRoadmap,
+  "big-statement": BigStatement,
+  "flow-nodes": FlowNodes,
+  "event-timeline": EventTimeline,
+  "bar-shift": BarShift,
+  "fact-stack": FactStack,
 };
 
 // Ambient -- partikel kecil redup yang melayang pelan DI BELAKANG semua scene & caption, supaya

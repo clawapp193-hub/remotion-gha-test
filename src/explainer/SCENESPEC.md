@@ -75,6 +75,11 @@ file sekaligus, pada frame-space yang sama:
 | `data-table` | `DataTable.jsx` | `{title?, columns:[{label, at?}], rows:[{cells[], at?, highlight?, hiAt?, cellAt?[]}], footnote?}` | Tabel/spreadsheet. Baris semua-`""` = kerangka; `cellAt[]` = frame lokal per-sel (sel terisi bertahap) |
 | `funnel-drop` | `FunnelDrop.jsx` | `{title?, stages:[{value, label, at?, share?, goal?}], cta?:{text, at?}, footnote?}` | Corong penyusutan; tahap `goal` menyala |
 | `phase-roadmap` | `PhaseRoadmap.jsx` | `{title?, phases:[{label, goal?, state?:"active"\|"done"\|"idle", bullets?:[{text, at?}]}], footnote?}` | Roadmap fase berdampingan; fase `active` melebar + butir mengikuti narasi. Dipakai ulang di beberapa scene berurutan dgn `state` berbeda |
+| `big-statement` | `BigStatement.jsx` | `{kicker?, lines:[{text, at?, tone?:"text"\|"hi"\|"ok"\|"bad", size?:"xl"\|"l"\|"m", strike?}], footnote?}` | Klaim utama, pertanyaan retoris, kesimpulan, CTA. Baris muncul bertahap, baris terbaru disorot, `strike` = coret |
+| `flow-nodes` | `FlowNodes.jsx` | `{title?, nodes:[{label, sub?, at?, tone?}], links?:"chain"\|"converge"\|"diverge", edgeLabel?, footnote?}` | Simpul + panah bertitik mengalir. `chain` = rantai sebab-akibat; `converge` = sumber ke SATU tujuan (node TERAKHIR); `diverge` = satu sumber (node PERTAMA) ke banyak tujuan |
+| `event-timeline` | `EventTimeline.jsx` | `{title?, events:[{date, text, at?, tone?}], footnote?}` | Garis waktu vertikal (portrait). Font menyusut otomatis bila banyak teks |
+| `bar-shift` | `BarShift.jsx` | `{title?, bars:[{label, from, to, fromLabel, toLabel, tone?}], changeAt, beforeLabel?, afterLabel?, footnote?}` | Batang bergeser dari nilai awal ke akhir (tarif, waktu tempuh). `from`/`to` = 0..1 proporsi gambar; angka tampil dari `fromLabel`/`toLabel` |
+| `fact-stack` | `FactStack.jsx` | `{title?, rows:[{label, value, at?, emphasis?, tone?}], footnote?}` | Daftar fakta vertikal (label kecil di atas nilai besar) utk layar sempit; pengganti `fact-sheet` di portrait. Autofit tinggi |
 
 Semua `at`/`pickAt`/`changeAt`/`badAt`/`moveAt`/`drainEnd`/`revealStart`/`revealEnd`/`revealAt` = frame **lokal** scene (frame global dikurangi `from_frame` scene) dan opsional kecuali disebut lain.
 
@@ -87,6 +92,15 @@ Param opsional baru di template lama: `counter-reveal.footnote`; `checklist-icon
 - `ChapterBar.jsx`: bar disembunyikan selama frame < `chapters[0].from_frame` (sebelumnya bab 1 menyala sejak frame 0). Spec lama yang bab pertamanya mulai di frame 0 (mis. job-3) tampil identik. Dipakai job-15 agar hook/pengantar tanpa penanda bab.
 - `templates/StepCards.jsx`: lebar kartu kini memperhitungkan jarak antar-kartu (deret 5 kartu tetap di dalam margin aman 6%) dan label kartu rata-tengah. Tidak ada param baru.
 - Tidak ada template baru; job-15 memakai 10 dari 22 template yang ada.
+
+## Catatan revisi job-30 (2026-12-18) -- video potret 720x1280
+
+- 5 template BARU native-portrait: `big-statement`, `flow-nodes`, `event-timeline`, `bar-shift`, `fact-stack` (semua generik, nol teks/warna hardcoded, animasi hanya dari frame, masing-masing punya gerak idle).
+- Hasil render uji 720x1280: template LAMA berikut TIDAK muat di portrait (landscape-first) dan tidak dipakai job-30: `step-cards`, `fact-sheet`, `phase-roadmap`, `funnel-drop`, `segment-bar`, `line-chart`, `formula-steps`, `volume-rows`, `card-pool`, `dialog-bubbles`. Perlu penyesuaian sendiri sebelum dipakai di video potret.
+- Disesuaikan utk portrait (landscape identik): `counter-reveal` (font angka menyusut agar muat lebar kanvas), `checklist-icons` (teks/ikon lebih kecil, kolom teks lebih lebar), `compare-split` (font/bulatan/padding kolom lebih kecil) + param opsional baru `left.color`/`right.color` (warna aksen kolom tanpa karakter).
+- `ExplainerCaption`: lebar teks 0,82 -> 0,88 (masih di dalam margin aman 6%).
+  Catatan: di 720px lebar, caption >~36 karakter tetap jatuh ke 3 baris pada font minimum 4% (muat di zona caption 0,785-0,935 tapi melanggar "maks 2 baris"). Dua aturan itu tak bisa dipenuhi bersamaan utk caption 40-52 karakter pada lebar ini.
+- Dua "celah nyata" di BRIEFING §5 (idle motion hilang, pengaman caption panjang) ternyata SUDAH tertangani di kode yang dikirim (`CounterReveal` ring denyut, `ChecklistIcons`/`GridCells`/`CompareSplit` sorotan+idle, `ExplainerCaption` autoshrink). Tidak diubah ulang.
 
 ## Zona layout (fraksi kanvas, `motion.js`)
 

@@ -39,6 +39,8 @@ export const ChecklistIcons = ({ width, height, params = {}, palette = {} }) => 
   const ok = palette.ok || "#22C55E";
   const bad = palette.bad || "#F97316";
   const titleFade = interpolate(frame, [0, 10], [0, 1], { extrapolateRight: "clamp" });
+  // Portrait (mis. 720x1280): teks & ikon dikecilkan, kolom teks dilebarkan supaya item muat 2 baris.
+  const portrait = width < height;
 
   const starts = items.map((it, i) => it.at ?? 12 + i * 10);
   // Item aktif = yang `at`-nya terbaru sudah lewat (seri -> yang indeksnya lebih besar).
@@ -70,7 +72,7 @@ export const ChecklistIcons = ({ width, height, params = {}, palette = {} }) => 
           const dim = focus && !isActive && frame >= start ? 1 - 0.38 * dimAmount : 1;
           const sweepP = isActive && age > 18 ? ((age - 18) % SWEEP_PERIOD) / SWEEP_PERIOD : -1;
           const pingP = isActive && age > 6 ? ((age - 6) % PING_PERIOD) / PING_PERIOD : -1;
-          const iconSize = height * 0.055;
+          const iconSize = height * (portrait ? 0.044 : 0.055);
           return (
             <div
               key={i}
@@ -106,7 +108,7 @@ export const ChecklistIcons = ({ width, height, params = {}, palette = {} }) => 
                 )}
                 <Icon ok={itemOk} color={accent} size={iconSize} />
               </div>
-              <div style={{ color: text, fontFamily: sansFont, fontSize: height * 0.04, fontWeight: 700, maxWidth: width * 0.6 }}>{it.text}</div>
+              <div style={{ color: text, fontFamily: sansFont, fontSize: height * (portrait ? 0.031 : 0.04), fontWeight: 700, maxWidth: width * (portrait ? 0.68 : 0.6), lineHeight: 1.18 }}>{it.text}</div>
               {sweepP >= 0 && (
                 // Kilau dipotong di wadah sendiri supaya ring ping ikon tidak ikut terpotong.
                 <div style={{ position: "absolute", inset: 0, overflow: "hidden", borderRadius: height * 0.008, pointerEvents: "none" }}>
