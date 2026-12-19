@@ -13,7 +13,8 @@
 //   pulse = true (default) | false -> matikan ring denyut
 //   decimalSeparator -- (2026-12-19) format lokal id-ID pakai koma bukan titik
 //   utk pecahan (mis. "52,8%"), toFixed() JS selalu titik -- opsional, default
-//   "." (perilaku lama persis, backward-compatible).
+//   "." (perilaku lama persis, backward-compatible). `decimalSep` diterima
+//   sbg alias (2 agen Claude lain beda nama independen utk fitur yg sama).
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { sansFont } from "../../ReproVideo.jsx";
 import { Stage } from "../Stage.jsx";
@@ -33,9 +34,11 @@ export const CounterReveal = ({ durationInFrames, width, height, params = {}, pa
     suffix = "",
     note = "",
     decimals = 0,
-    decimalSeparator = ".",
+    decimalSeparator,
+    decimalSep,
     pulse = true,
   } = params;
+  const sep = decimalSeparator ?? decimalSep ?? ".";
   const text = palette.text || "#FFFFFF";
   const highlight = palette.highlight || "#FACC15";
 
@@ -51,7 +54,7 @@ export const CounterReveal = ({ durationInFrames, width, height, params = {}, pa
   });
 
   // Muat di lebar kanvas (portrait): perkiraan lebar angka+prefix+suffix, huruf ~0,62 em.
-  const shown = `${prefix}${decimals > 0 ? target.toFixed(decimals).replace(".", decimalSeparator) : Math.round(target).toLocaleString("id-ID")}${suffix}`;
+  const shown = `${prefix}${decimals > 0 ? target.toFixed(decimals).replace(".", sep) : Math.round(target).toLocaleString("id-ID")}${suffix}`;
   const fontSize = Math.min(height * 0.14, (width * 0.8) / (Math.max(1, shown.length) * 0.62));
   const landed = frame - countFrames; // >0 setelah angka mendarat
 
@@ -109,7 +112,7 @@ export const CounterReveal = ({ durationInFrames, width, height, params = {}, pa
           }}
         >
           {prefix}
-          {decimals > 0 ? value.toFixed(decimals).replace(".", decimalSeparator) : Math.round(value).toLocaleString("id-ID")}
+          {decimals > 0 ? value.toFixed(decimals).replace(".", sep) : Math.round(value).toLocaleString("id-ID")}
           {suffix}
         </div>
       </div>
